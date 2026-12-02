@@ -44,9 +44,10 @@ export function createWorkbook(model, ExcelJS) {
  }
  ws.getRow(1).height=23;ws.getRow(2).height=18;ws.getRow(3).height=6;ws.getRow(39).height=6;ws.getRow(40).height=16;
  for(let i=0;i<pages*lanesPerPage;i++) {
-  const start=i*span+1;ws.getColumn(start).width=5;
-  for(let k=1;k<=n;k++)ws.getColumn(start+k).width=20;
-  ws.getColumn(start+n+1).width=1.5;
+  const start=i*span+1, occupied=i<lanes.length;
+  ws.getColumn(start).width=occupied?5:2;
+  for(let k=1;k<=n;k++)ws.getColumn(start+k).width=occupied?20:2;
+  ws.getColumn(start+n+1).width=2;
  }
  lanes.forEach((lane,i)=>{
   const c=i*span+1;
@@ -90,6 +91,12 @@ export function createWorkbook(model, ExcelJS) {
  const {headers:sh,rows:sr}=summaryTable(model);
  title(summary,"Souhrn počtů přihlášených","Celkem = počet žáků včetně nepovinných; + = maturitní práce; -P = rozšířená písemná zkouška.",sh.length);
  table(summary,sh,sr,[13,37,...sh.slice(2).map(()=>16)]);
+ for(let c=3;c<=11;c++) {
+  for(let r=4;r<=summary.rowCount;r++) {
+   const target=summary.getCell(r,c);
+   target.alignment={...target.alignment,horizontal:"center"};
+  }
+ }
  for(const [suffix,name,caption] of [["+","maturitní práce","Maturitní práce"],["-P","rozšířené písemné","Rozšířené písemné zkoušky"]]) {
   const sheet=baseSheet(wb,name);title(sheet,caption,subtitle,7);
   const items=model.students.flatMap(s=>s.exams.filter(e=>e.code.endsWith(suffix)).map(e=>[SUBJECTS[e.base],s.className,s.surname,s.given,e.code,e.optional?"Nepovinná":"Povinná",s.source]));
