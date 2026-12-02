@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maturitní přehledy</title><meta name="description" content="Nahrajte PDF přihlášek a vytvořte přehledné maturitní seznamy a Excel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a5c50'/%3E%3Cpath d='M18 16h28v34H18zM18 27h28M28 27v23M18 37h28' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./vendor/exceljs.min.js"></script><script defer src="./vendor/jszip.min.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▦</span> Maturitní přehledy</a><span class="local-note">Soubory zůstávají ve vašem prohlížeči</span></header>
+<main>
+<section class="intro"><div class="eyebrow">OD PŘIHLÁŠEK K PŘEHLEDU</div><h1>Maturity pod kontrolou.</h1><p>Nahrajte PDF jednotlivých tříd. Seznamy žáků, počty zkoušek<br class="desktop"> a podklady k tisku dostanete v jednom Excelu.</p></section>
+<div class="workspace">
+<aside class="input-panel">
+<div class="section-title"><h2>Vstupní PDF</h2><span class="step-tag">1. Nahrajte třídy</span></div>
+<label class="dropzone" id="dropzone" for="file-input"><span class="upload-icon" aria-hidden="true">＋</span><strong>Vyberte soubory PDF</strong><span>nebo je přetáhněte sem</span><span class="file-hint">Více tříd najednou · textové PDF</span><input id="file-input" type="file" accept=".pdf,application/pdf" multiple></label>
+<div id="file-list" class="file-list"></div>
+<p id="status" class="status" role="status" aria-live="polite">Připraveno pro vaše přihlášky.</p>
+<button id="clear" class="text-button" hidden>Odebrat všechny soubory</button>
+<div class="rules"><h3>Co bude v Excelu</h3><ul><li>Přehled zkoušek podle tříd</li><li>Žáci a jejich zkoušky</li><li>Souhrn počtů</li><li>Maturitní práce (+)</li><li>Rozšířené písemné zkoušky (-P)</li></ul></div>
+<div class="export-area"><span class="step-tag">2. Stáhněte výsledek</span><button id="download" class="primary" disabled>Stáhnout Excel <span>.xlsx</span></button><p>Přehled připravený pro tisk na A4 naležato.</p></div>
+</aside>
+<section class="results" aria-label="Náhled výstupu">
+<div class="results-top"><div><div class="eyebrow">VÁŠ VÝSTUP</div><h2 id="results-title">Nejprve přidejte PDF</h2></div><button id="print" class="secondary" disabled>Tisk přehledu</button></div>
+<div id="metrics" class="metrics" hidden></div>
+<div id="empty" class="empty-state"><div class="empty-graphic" aria-hidden="true"><div class="mini-head"></div><div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div><div class="mini-chip">XLSX</div></div><h3>Z přihlášek přehledný sešit</h3><p>Po nahrání uvidíte seznamy podle předmětů<br>a zkontrolované počty za každou třídu.</p><div class="empty-caption">PDF tříd <span>·</span> automatický přehled <span>·</span> Excel</div></div>
+<div id="loaded" hidden><div class="tabs" role="tablist" aria-label="Přehledy"><button role="tab" data-tab="overview" aria-selected="true">Přehled zkoušek</button><button role="tab" data-tab="students" aria-selected="false">Žáci</button><button role="tab" data-tab="summary" aria-selected="false">Počty</button><button role="tab" data-tab="works" aria-selected="false">Práce +</button><button role="tab" data-tab="written" aria-selected="false">Písemné -P</button></div><div id="view" role="tabpanel"></div><p class="legend"><strong>Tučně</strong> + <span>·</span> <strong><em>Tučně kurzívou</em></strong> -P <span>·</span> <em>Kurzívou</em> nepovinné zkoušky <span>·</span> počet (z toho varianty)</p></div>
+</section>
+</div>
+<footer>Jazykové certifikáty můžete doplnit ručně v Excelu. <span>Žádné účty žáků, žádné ukládání přihlášek.</span></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+<noscript>Pro načtení PDF a vytvoření Excelu zapněte JavaScript.</noscript>
+</body></html>
