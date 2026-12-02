@@ -1,4 +1,4 @@
-import { SUBJECTS, STATE_ORDER, PROFILE_ORDER, displayCode, shortName, groupSubject, packBlocks, collator, entryFont, summaryTable } from "./core.mjs";
+import { SUBJECTS, STATE_ORDER, PROFILE_ORDER, displayCode, shortName, groupSubject, packBlocks, collator, entryFont, summaryTable, overviewCountText } from "./core.mjs";
 const INK="173B39", TEAL="DDECE7", GRAY="E7E9E9", LINE="CCD5D3";
 const font={name:"Calibri",size:10,color:{argb:"FF203633"}};
 function baseSheet(workbook,name) {
@@ -25,10 +25,6 @@ function title(ws,text,subtitle,end) {
  ws.mergeCells(2,1,2,end);cell(ws,2,1,subtitle,{font:{size:9,color:{argb:"FF526863"}}});ws.getRow(2).height=18;
  ws.getRow(3).height=6;
 }
-function countText(entries,section) {
- const count=entries.length,v=entries.filter(e=>e.variant).length;
- return section==="profile" ? count+" ("+v+")" : count;
-}
 export function createWorkbook(model, ExcelJS) {
  const wb=new ExcelJS.Workbook();wb.creator="Maturitní přehledy";wb.title="Maturitní přehledy "+model.year;
  wb.calcProperties={fullCalcOnLoad:true};
@@ -44,7 +40,7 @@ export function createWorkbook(model, ExcelJS) {
   ws.mergeCells(1,first,1,last);cell(ws,1,first,"Přehled maturitních zkoušek · "+model.year,{font:{size:14,bold:true}});
   ws.mergeCells(2,first,2,last);cell(ws,2,first,subtitle,{font:{size:9}});
   ws.mergeCells(40,first,40,last);
-  cell(ws,40,first,"Tučně: +; tučně kurzívou: -P; kurzíva: nepovinná; počet (z toho varianty).",{font:{size:9}});
+  cell(ws,40,first,"Tučně: +; tučně kurzívou: -P; kurzíva: nepovinná; celkem (práce + písemné).",{font:{size:9}});
  }
  ws.getRow(1).height=23;ws.getRow(2).height=18;ws.getRow(3).height=6;ws.getRow(39).height=6;ws.getRow(40).height=16;
  for(let i=0;i<pages*lanesPerPage;i++) {
@@ -59,7 +55,7 @@ export function createWorkbook(model, ExcelJS) {
    heading(ws,r,c,c+n,(block.section==="state"?"STÁTNÍ · didaktický test":"PROFILOVÉ")+" · "+displayCode(block.base)+(block.continued?" · pokračování":""));
    cell(ws,r+1,c,displayCode(block.base),{fill:GRAY,font:{bold:true}});
    model.classes.forEach((cl,k)=>{
-    const count=countText(block.groups[k],block.section);
+    const count=overviewCountText(block.groups[k],block.section);
     const countLabel=cl.className+" · "+count;
     const value=/\b0\b/u.test(String(count))?{richText:[
      {text:cl.className+" · ",font:{...font,bold:true}},

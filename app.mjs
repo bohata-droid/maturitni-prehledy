@@ -1,5 +1,5 @@
 import * as pdfjs from "./vendor/pdf.mjs";
-import {parsePages,combineClasses,packBlocks,displayCode,SUBJECTS,shortName,groupSubject,STATE_ORDER,PROFILE_ORDER,collator,entryFont,summaryTable} from "./core.mjs";
+import {parsePages,combineClasses,packBlocks,displayCode,SUBJECTS,shortName,groupSubject,STATE_ORDER,PROFILE_ORDER,collator,entryFont,summaryTable,overviewCountText} from "./core.mjs";
 import {exportWorkbook} from "./workbook.mjs";
 pdfjs.GlobalWorkerOptions.workerSrc=new URL("./vendor/pdf.worker.mjs",import.meta.url).href;
 const $=s=>document.querySelector(s),entries=[];let model=null,processing=false,exporting=false,currentTab="overview";
@@ -105,10 +105,8 @@ function renderPapers(m){
     const cells=el("div","exam-grid");cells.style.setProperty("--classes",m.classes.length);cells.append(el("div","exam-header",displayCode(b.base)));
     b.groups.forEach((g,k)=>{
      const header=el("div","exam-header",m.classes[k].className+" · ");
-     header.append(el("span",g.length===0?"zero-count":"",g.length));
-     if(b.section==="profile"){
-      const variants=g.filter(e=>e.variant).length;
-      header.append(document.createTextNode(" ("),el("span",variants===0?"zero-count":"",variants),document.createTextNode(")"));
+     for(const part of overviewCountText(g,b.section).split(/(\b0\b)/u).filter(Boolean)){
+      header.append(part==="0"?el("span","zero-count",part):document.createTextNode(part));
      }
      cells.append(header);
     });
@@ -119,7 +117,7 @@ function renderPapers(m){
     });}
     block.append(cells);column.append(block);
    });grid.append(column);
-  });paper.append(grid,el("p","paper-footer","Tučně: + · Tučně kurzívou: -P · Kurzíva: nepovinná zkouška · Celkem (z toho varianty)"));track.append(paper);
+  });paper.append(grid,el("p","paper-footer","Tučně: + · Tučně kurzívou: -P · Kurzíva: nepovinná zkouška · Celkem (práce + písemné)"));track.append(paper);
  }
  return track;
 }

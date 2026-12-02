@@ -144,3 +144,11 @@ export function summaryTable(model) {
  }
  return {headers,rows};
 }
+
+export function overviewCountText(entries,section) {
+ const plus=entries.filter(e=>e.codes.some(code=>code.endsWith("+"))).length;
+ const written=entries.filter(e=>e.codes.some(code=>code.endsWith("-P"))).length;
+ return section==="profile" && (plus>0 || written>0)
+  ? entries.length+" ("+plus+" + "+written+")"
+  : String(entries.length);
+}
